@@ -5,6 +5,6 @@ const router = express.Router();
 
 router.get("/", getProducts);
 router.post("/", addProduct);
-router.delete("/:id", deleteProduct);   // ✅ ADD THIS
+router.delete("/:id", deleteProduct);   
 
 export default router;
