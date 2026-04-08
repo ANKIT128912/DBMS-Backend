@@ -3,8 +3,8 @@ import mysql from "mysql2";
 const db = mysql.createConnection({
   host: "localhost",
   user: "root",
-  password: "rZPJtWZ1EB",   // ✅ comma added
-  database: "sql12821659"
+  password: "PqQFNqNIYztBFGTnelOpzqBhqoMlLVbe",   // ✅ comma added
+  database: "railway"
 });
 
 db.connect((err) => {
