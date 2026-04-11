@@ -8,13 +8,16 @@ dotenv.config();
 
 const app = express();
 
-// middleware
+// CORS for frontend
 app.use(cors({
   origin: "https://dbms-frontend-umber.vercel.app",
-  methods: ["GET","POST","PUT","DELETE"],
-  credentials: true
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
+app.options("*", cors());
+
+// middleware
 app.use(express.json());
 
 // routes
