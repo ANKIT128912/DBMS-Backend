@@ -5,7 +5,10 @@ const db = mysql.createConnection({
   user: "admin",
   password: "nMDHtphCOaVawWXcnXnU",
   database: "inventory_db",
-  port: 3306
+  port: 3306,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 db.connect((err) => {
