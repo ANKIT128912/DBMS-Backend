@@ -8,22 +8,30 @@ dotenv.config();
 
 const app = express();
 
-// CORS for frontend
-app.use(cors({
-  origin: "https://dbms-frontend-umber.vercel.app",
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+// VERY IMPORTANT (for Vercel)
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header(
+    "Access-Control-Allow-Headers",
+    "Origin, X-Requested-With, Content-Type, Accept, Authorization"
+  );
+  res.header(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, DELETE, OPTIONS"
+  );
 
-app.options("*", cors());
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
 
-// middleware
+  next();
+});
+
+app.use(cors());
 app.use(express.json());
 
-// routes
 app.use("/api/products", productRoutes);
 
-// test route
 app.get("/", (req, res) => {
   res.send("API running 🚀");
 });
