@@ -1,6 +1,6 @@
 import mysql from "mysql2";
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASS,
@@ -11,12 +11,4 @@ const db = mysql.createConnection({
   }
 });
 
-db.connect((err) => {
-  if (err) {
-    console.log("DB connection error:", err);
-  } else {
-    console.log("Connected to AWS RDS MySQL 🚀");
-  }
-});
-
-export default db;
+export default db.promise();
