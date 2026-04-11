@@ -2,14 +2,19 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import productRoutes from "./routes/productRoutes.js";
-import "./config/db.js";   // ✅ ADD THIS
+import "./config/db.js";
 
 dotenv.config();
 
 const app = express();
 
 // middleware
-app.use(cors());
+app.use(cors({
+  origin: "https://dbms-frontend-umber.vercel.app",
+  methods: ["GET","POST","PUT","DELETE"],
+  credentials: true
+}));
+
 app.use(express.json());
 
 // routes
@@ -20,6 +25,4 @@ app.get("/", (req, res) => {
   res.send("API running 🚀");
 });
 
-app.listen(5000, () => {
-  console.log("Server running on port 5000 🔥");
-});
+export default app;
