@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import productRoutes from "./routes/productRoutes.js";
+import "./config/db.js";   // ✅ ADD THIS
 
 dotenv.config();
 

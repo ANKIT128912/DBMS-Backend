@@ -1,19 +1,18 @@
 import mysql from "mysql2";
 
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "PqQFNqNIYztBFGTnelOpzqBhqoMlLVbe",   // ✅ comma added
-  database: "railway"
+  host: "database-1.cvskc48qixgd.eu-north-1.rds.amazonaws.com",
+  user: "admin",
+  password: "nMDHtphCOaVawWXcnXnU",
+  database: "inventory_db",
+  port: 3306
 });
 
 db.connect((err) => {
   if (err) {
-
-    
-    console.log("DB Error ❌", err);
+    console.log("DB connection error:", err);
   } else {
-    console.log("MySQL Connected ✅");
+    console.log("Connected to AWS RDS MySQL 🚀");
   }
 });
 
