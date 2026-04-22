@@ -13,12 +13,12 @@ export const getProducts = async (req, res) => {
 
 // ADD product
 export const addProduct = async (req, res) => {
-  const { name, category, price, stock } = req.body;
+  const { name, category, price, stock, supplier_id } = req.body;
 
   try {
     await db.query(
-      "INSERT INTO Products (name, category, price, stock) VALUES (?, ?, ?, ?)",
-      [name, category, price, stock]
+      "INSERT INTO Products (name, category, price, stock, supplier_id) VALUES (?, ?, ?, ?, ?)",
+      [name, category, price, stock, supplier_id]
     );
 
     res.json({ message: "Product added ✅" });
